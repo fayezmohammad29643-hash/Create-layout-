@@ -21,48 +21,34 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import re
 import sqlite3
 import unicodedata
+from collections import Counter, defaultdict
+from difflib import SequenceMatcher
 from pathlib import Path
-
-from rapidfuzz.distance import Levenshtein
 
 EDITIONS = (
     (1, "hafs-6236", "hafs", "input/hafs/quran.sqlite", 6236),
-    (2, "warsh-6213", "warsh", "input/warsh/quran.sqlite", 6213),
+    (2, "warsh-6214", "warsh", "input/warsh/quran.sqlite", 6214),
     (3, "qalun-6214", "qalun", "input/qalun/quran.sqlite", 6214),
     (4, "douri-6217", "douri", "input/douri/quran.sqlite", 6217),
 )
 
-MARKS_RE = re.compile(r"[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]")
-NON_ARABIC_RE = re.compile(r"[^\u0621-\u063A\u0641-\u064A]")
-TRANSLATION = str.maketrans(
-    {
-        "ٱ": "ا",
-        "أ": "ا",
-        "إ": "ا",
-        "آ": "ا",
-        "ٲ": "ا",
-        "ٳ": "ا",
-        "ٵ": "ا",
-        "ى": "ي",
-        "ئ": "ي",
-        "ؤ": "و",
-        "ء": "ا",
-    }
-)
+NORMALIZATION_VERSION = "arabic-letters-no-alef-hamza-v2"
+MIN_SHARED_LETTERS = 3
 
-NORMALIZATION_VERSION = "arabic-nfkc-marks-v1"
-MIN_TARGET_COVERAGE = 0.50
-MIN_SPAN_COVERAGE = 0.00
+IGNORED_LETTERS = set("ءأإآٱا")
+TRANSLATION = {"ى": "ي", "ئ": "ي", "ے": "ي", "ۓ": "ي", "ی": "ي", "ؤ": "و", "ة": "ه",
+               "ک": "ك", "ڢ": "ف", "ڧ": "ق", "ࢻ": "ف", "ࢼ": "ق", "ࢽ": "ن", "ں": "ن"}
 
 
 def normalize_text(text: str) -> str:
-    text = unicodedata.normalize("NFKC", text)
-    text = MARKS_RE.sub("", text).replace("ـ", "")
-    text = text.translate(TRANSLATION)
-    return NON_ARABIC_RE.sub("", text)
+    """Keep base letters only (drops marks, digits, spaces, alef and hamza)."""
+    return "".join(
+        TRANSLATION.get(c, c)
+        for c in unicodedata.normalize("NFKC", text)
+        if unicodedata.category(c) == "Lo" and c not in IGNORED_LETTERS
+    )
 
 
 def sha256_file(path: Path) -> str:
@@ -94,97 +80,53 @@ def align_source_to_hafs(
     *,
     skip_hafs_first_ayah: bool,
 ) -> list[tuple[int, list[int]]]:
-    """Return (source_ayah, [hafs_ayah...]) using text-span alignment."""
+    """Return (source_ayah, [hafs_ayah...]) by counting the letters they share.
+
+    Ayah numbers and boundaries come only from the SQLite rows. A Hafs ayah is
+    linked when at least MIN_SHARED_LETTERS letters of it (or half of the
+    shorter of the two ayahs) align inside the source ayah, so a stray letter
+    at a boundary never creates a link.
+    """
     target_rows = hafs_rows[1:] if skip_hafs_first_ayah else hafs_rows
     if not source_rows or not target_rows:
         raise ValueError("Cannot align empty ayah sets")
 
     source = "".join(text for _, text in source_rows)
     target = "".join(text for _, text in target_rows)
-    opcodes = Levenshtein.opcodes(source, target)
+    source_owner = [ayah for ayah, text in source_rows for _ in text]
+    target_owner = [ayah for ayah, text in target_rows for _ in text]
+    source_len = {ayah: len(text) for ayah, text in source_rows}
+    target_len = {ayah: len(text) for ayah, text in target_rows}
 
-    source_spans: list[tuple[int, int, int, int]] = []
-    cursor = 0
-    for ayah, text in source_rows:
-        start = cursor
-        cursor += len(text)
-        source_spans.append((ayah, start, cursor, len(text)))
-
-    target_spans: list[tuple[int, int, int, int]] = []
-    cursor = 0
-    for ayah, text in target_rows:
-        start = cursor
-        cursor += len(text)
-        target_spans.append((ayah, start, cursor, len(text)))
-
-    def map_boundary(pos: int, *, end: bool) -> int:
-        for op in opcodes:
-            if op.src_start <= pos <= op.src_end:
-                if op.tag == "equal":
-                    return op.dest_start + (pos - op.src_start)
-                if op.tag == "replace":
-                    src_len = max(1, op.src_end - op.src_start)
-                    fraction = (pos - op.src_start) / src_len
-                    return op.dest_start + round(fraction * (op.dest_end - op.dest_start))
-                if op.tag == "delete":
-                    return op.dest_start
-                if op.tag == "insert":
-                    return op.dest_end if end else op.dest_start
-        return len(target)
+    shared: dict[int, Counter] = defaultdict(Counter)
+    matcher = SequenceMatcher(None, target, source, autojunk=False)
+    for t_start, s_start, size in matcher.get_matching_blocks():
+        for k in range(size):
+            shared[source_owner[s_start + k]][target_owner[t_start + k]] += 1
 
     results: list[tuple[int, list[int]]] = []
-    for source_ayah, start, end, _ in source_spans:
-        dest_start = map_boundary(start, end=False)
-        dest_end = map_boundary(end, end=True)
-        if dest_end < dest_start:
-            dest_start, dest_end = dest_end, dest_start
-        mapped_span = max(1, dest_end - dest_start)
-
-        candidates: list[tuple[int, int, float, float]] = []
-        for hafs_ayah, ts, te, target_len in target_spans:
-            overlap = max(0, min(dest_end, te) - max(dest_start, ts))
-            if overlap <= 0:
-                continue
-            target_coverage = overlap / max(1, target_len)
-            span_coverage = overlap / mapped_span
-            candidates.append((hafs_ayah, overlap, target_coverage, span_coverage))
-
-        selected = []
-        for hafs_ayah, overlap, target_coverage, span_coverage in candidates:
-            # Keep a target ayah when its text substantially lies inside the
-            # mapped span OR when the source ayah starts/ends inside that target.
-            # The boundary rule is essential for split cases such as a source
-            # ayah beginning with the tail of one Hafs ayah and continuing into the next.
-            for target_no, ts, te, _target_len in target_spans:
-                if target_no == hafs_ayah:
-                    start_inside = ts <= dest_start < te
-                    end_inside = ts < dest_end <= te
-                    break
-            else:
-                start_inside = end_inside = False
-            if target_coverage >= MIN_TARGET_COVERAGE or start_inside or end_inside:
-                selected.append(hafs_ayah)
-
-        if not selected and candidates:
-            selected = [max(candidates, key=lambda row: row[1])[0]]
-
-        if not selected:
-            raise ValueError(f"No Hafs correspondence for source {source_ayah}")
-
-        results.append((source_ayah, sorted(set(selected))))
-
+    for ayah, _ in source_rows:
+        refs = sorted(
+            hafs
+            for hafs, n in shared[ayah].items()
+            if n >= min(MIN_SHARED_LETTERS, source_len[ayah], target_len[hafs])
+            or n >= 0.5 * min(source_len[ayah], target_len[hafs])
+        )
+        if not refs:
+            raise ValueError(f"No Hafs correspondence for source {ayah}")
+        results.append((ayah, refs))
     return results
 
 
 def build(project_root: Path, output_path: Path, report_path: Path | None) -> dict:
     source_paths = {}
     source_counts: dict[str, dict[int, int]] = {}
-    for _, key, _, rel, expected in EDITIONS:
+    for _, key, _, rel, _ in EDITIONS:
         path = project_root / rel
         counts = load_counts(path)
         total = sum(counts.values())
-        if total != expected:
-            raise ValueError(f"{key}: expected {expected} ayahs, found {total}")
+        if not key.endswith(f"-{total}"):
+            raise ValueError(f"{key}: edition key does not match {total} ayahs in {rel}")
         source_paths[key] = path
         source_counts[key] = counts
 
@@ -196,7 +138,7 @@ def build(project_root: Path, output_path: Path, report_path: Path | None) -> di
         for ayah in range(1, source_counts["hafs-6236"][surah] + 1):
             rows.append((1, surah, ayah, ayah))
 
-    for edition_id, key, rawi, _, expected in EDITIONS[1:]:
+    for edition_id, key, rawi, _, _ in EDITIONS[1:]:
         source_path = source_paths[key]
         for surah in range(1, 115):
             source_rows = load_ayahs(source_path, surah)
@@ -257,7 +199,7 @@ def build(project_root: Path, output_path: Path, report_path: Path | None) -> di
             "format": "miltazim-ayah-hafs-map-sqlite",
             "purpose": "Runtime lookup from all four project Quran editions to Hafs/Kufi-keyed tafsir and attachments.",
             "reference": "hafs-kufi",
-            "algorithm": "character-span-alignment",
+            "algorithm": "shared-letter-alignment",
             "normalization": NORMALIZATION_VERSION,
             "source_method": "Match project SQLite ayah texts to Hafs; no numeric offsets and no external mapping tables.",
             "runtime_file": "ayah_mapping.sqlite",
@@ -269,10 +211,8 @@ def build(project_root: Path, output_path: Path, report_path: Path | None) -> di
         con.executemany(
             "INSERT INTO editions(edition_id, edition_key, rawi, ayah_count, reference) VALUES (?, ?, ?, ?, ?)",
             [
-                (1, "hafs-6236", "hafs", 6236, "hafs-kufi"),
-                (2, "warsh-6213", "warsh", 6213, "hafs-kufi"),
-                (3, "qalun-6214", "qalun", 6214, "hafs-kufi"),
-                (4, "douri-6217", "douri", 6217, "hafs-kufi"),
+                (edition_id, key, rawi, sum(source_counts[key].values()), "hafs-kufi")
+                for edition_id, key, rawi, _, _ in EDITIONS
             ],
         )
         con.executemany(
@@ -295,19 +235,18 @@ def build(project_root: Path, output_path: Path, report_path: Path | None) -> di
                 "edition_id": edition_id,
                 "edition_key": key,
                 "rawi": rawi,
-                "ayah_count": expected,
+                "ayah_count": sum(source_counts[key].values()),
                 "source": rel,
                 "sha256": sha256_file(source_paths[key]),
             }
-            for edition_id, key, rawi, rel, expected in EDITIONS
+            for edition_id, key, rawi, rel, _ in EDITIONS
         ],
         "multi_reference_ayah_count": len(multi_refs),
         "multi_reference_examples": multi_refs[:50],
         "algorithm": {
-            "method": "character-span-alignment",
+            "method": "shared-letter-alignment",
             "normalization": NORMALIZATION_VERSION,
-            "min_target_coverage": MIN_TARGET_COVERAGE,
-            "min_span_coverage": MIN_SPAN_COVERAGE,
+            "min_shared_letters": MIN_SHARED_LETTERS,
             "numeric_offset": False,
         },
     }
