@@ -1,0 +1,68 @@
+# 2026-12-28T05:44:09Z  Python 3.12.3
+$ sha256sum input/*/quran.sqlite
+df332390de5bb659e8dad57db1ef4df29c5a185fadbbe9ddffe542a32c53bfdd  input/douri/quran.sqlite
+8ce28bda7f67e4cd0d3e8372ef15e3545a7dfc6d86188cd0394c9b056b5e6ffc  input/hafs/quran.sqlite
+1425607f7287cbfba3fb55c5182be20d4cc973d1d98f07e8c1959c7e49dda188  input/qalun/quran.sqlite
+665b6c5274b3b92a3db42750b031f73412c764725487a7afc77a5aecd37994d4  input/warsh/quran.sqlite
+$ python3 scripts/build_ayah_mapping_sqlite.py --project-root .
+{
+  "format": "miltazim-ayah-hafs-map-build-report",
+  "runtime_file": "ayah_mapping.sqlite",
+  "runtime_sha256": "729f5aba7dfe7b13d8dce0df5eb3250983d2f0bd7596f1a527a91ef439a6f255",
+  "runtime_bytes": 311296,
+  "row_count": 25116,
+  "editions": [
+    {
+      "edition_id": 1,
+      "edition_key": "hafs-6236",
+      "rawi": "hafs",
+      "ayah_count": 6236,
+      "source": "input/hafs/quran.sqlite",
+      "sha256": "8ce28bda7f67e4cd0d3e8372ef15e3545a7dfc6d86188cd0394c9b056b5e6ffc"
+    },
+    {
+      "edition_id": 2,
+      "edition_key": "warsh-6214",
+      "rawi": "warsh",
+      "ayah_count": 6214,
+      "source": "input/warsh/quran.sqlite",
+      "sha256": "665b6c5274b3b92a3db42750b031f73412c764725487a7afc77a5aecd37994d4"
+    },
+    {
+      "edition_id": 3,
+      "edition_key": "qalun-6214",
+      "rawi": "qalun",
+      "ayah_count": 6214,
+      "source": "input/qalun/quran.sqlite",
+      "sha256": "1425607f7287cbfba3fb55c5182be20d4cc973d1d98f07e8c1959c7e49dda188"
+    },
+    {
+      "edition_id": 4,
+      "edition_key": "douri-6217",
+      "rawi": "douri",
+      "ayah_count": 6217,
+      "source": "input/douri/quran.sqlite",
+      "sha256": "df332390de5bb659e8dad57db1ef4df29c5a185fadbbe9ddffe542a32c53bfdd"
+    }
+  ],
+  "multi_reference_ayah_count": 226,
+  "algorithm": {
+    "method": "shared-letter-alignment",
+    "normalization": "arabic-letters-no-alef-hamza-v2",
+    "min_shared_letters": 3,
+    "numeric_offset": false
+  }
+}
+exit=0 seconds=84
+$ python3 scripts/check_ayah_mapping_sqlite.py
+VALIDATION OK: /home/claude/pkg/output/ayah_mapping/ayah_mapping.sqlite
+exit=0 seconds=84
+$ link comparison (rows of ayah_hafs_map)
+previous_delivery removed 0 added 0 | editions before ('warsh-6213', 6214)
+version_before_nahl_split removed 5 added 5 | editions before ('warsh-6213', 6213)
+your_original removed 36 added 5 | editions before ('warsh-6213', 6213)
+Counter({('your_original', 'removed', 'extra link: the old '): 31, ('version_before_nahl_split', 'removed', 'Warsh 16:123 split i'): 5, ('version_before_nahl_split', 'added', 'Warsh 16:123 split i'): 5, ('your_original', 'removed', 'Warsh 16:123 split i'): 5, ('your_original', 'added', 'Warsh 16:123 split i'): 5})
+new editions [(1, 'hafs-6236', 'hafs', 6236, 'hafs-kufi'), (2, 'warsh-6214', 'warsh', 6214, 'hafs-kufi'), (3, 'qalun-6214', 'qalun', 6214, 'hafs-kufi'), (4, 'douri-6217', 'douri', 6217, 'hafs-kufi')]
+# negative test: move one Warsh boundary (2:199/200), checker must FAIL
+VALIDATION FAILED: warsh-6214 2:199: stored [200], text boundaries give [200, 201]
+exit=1

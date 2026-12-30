@@ -42,7 +42,7 @@ This database combines all four project editions:
 | edition_id | edition | ayah count |
 |---:|---|---:|
 | 1 | Hafs | 6236 |
-| 2 | Warsh | 6213 |
+| 2 | Warsh | 6214 |
 | 3 | Qalun | 6214 |
 | 4 | Douri | 6217 |
 
@@ -75,7 +75,8 @@ Warsh 1:1 → Hafs 1:2
 Warsh 1:6 → Hafs 1:7
 Warsh 1:7 → Hafs 1:7
 Warsh 2:1 → Hafs 2:1 and Hafs 2:2
-Warsh 16:123 → Hafs 16:123 and Hafs 16:124
+Warsh 16:123 → Hafs 16:123
+Warsh 16:124 → Hafs 16:124
 Douri 67:9 → Hafs 67:9
 ```
 
