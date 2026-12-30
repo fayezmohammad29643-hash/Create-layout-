@@ -1,9 +1,9 @@
 {
   "format": "miltazim-ayah-hafs-map-build-report",
   "runtime_file": "ayah_mapping.sqlite",
-  "runtime_sha256": "729f5aba7dfe7b13d8dce0df5eb3250983d2f0bd7596f1a527a91ef439a6f255",
+  "runtime_sha256": "f527696e13677ebae6c64ff7579ee95f4b2dbde6f826029bfe2addc5830ba9e3",
   "runtime_bytes": 311296,
-  "row_count": 25116,
+  "row_count": 25147,
   "editions": [
     {
       "edition_id": 1,
@@ -15,11 +15,11 @@
     },
     {
       "edition_id": 2,
-      "edition_key": "warsh-6214",
+      "edition_key": "warsh-6213",
       "rawi": "warsh",
-      "ayah_count": 6214,
+      "ayah_count": 6213,
       "source": "input/warsh/quran.sqlite",
-      "sha256": "665b6c5274b3b92a3db42750b031f73412c764725487a7afc77a5aecd37994d4"
+      "sha256": "f04c53cacb75ae6689f02cc48da5a1a6c667a3d22e5222a4d5b9f2a72bce4b7e"
     },
     {
       "edition_id": 3,
@@ -38,10 +38,10 @@
       "sha256": "df332390de5bb659e8dad57db1ef4df29c5a185fadbbe9ddffe542a32c53bfdd"
     }
   ],
-  "multi_reference_ayah_count": 226,
+  "multi_reference_ayah_count": 253,
   "multi_reference_examples": [
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 2,
       "ayah": 1,
       "hafs_ayahs": [
@@ -50,7 +50,7 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 2,
       "ayah": 199,
       "hafs_ayahs": [
@@ -59,7 +59,7 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 3,
       "ayah": 1,
       "hafs_ayahs": [
@@ -68,7 +68,7 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 3,
       "ayah": 48,
       "hafs_ayahs": [
@@ -77,7 +77,7 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 4,
       "ayah": 44,
       "hafs_ayahs": [
@@ -86,7 +86,7 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 6,
       "ayah": 67,
       "hafs_ayahs": [
@@ -95,7 +95,7 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 7,
       "ayah": 1,
       "hafs_ayahs": [
@@ -104,7 +104,7 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 7,
       "ayah": 28,
       "hafs_ayahs": [
@@ -113,7 +113,7 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 11,
       "ayah": 54,
       "hafs_ayahs": [
@@ -122,7 +122,7 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 11,
       "ayah": 82,
       "hafs_ayahs": [
@@ -131,7 +131,7 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 11,
       "ayah": 118,
       "hafs_ayahs": [
@@ -140,7 +140,7 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 11,
       "ayah": 120,
       "hafs_ayahs": [
@@ -149,7 +149,7 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 13,
       "ayah": 25,
       "hafs_ayahs": [
@@ -158,7 +158,7 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 14,
       "ayah": 22,
       "hafs_ayahs": [
@@ -167,7 +167,16 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
+      "surah": 16,
+      "ayah": 123,
+      "hafs_ayahs": [
+        123,
+        124
+      ]
+    },
+    {
+      "edition": "warsh-6213",
       "surah": 17,
       "ayah": 107,
       "hafs_ayahs": [
@@ -176,7 +185,7 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 18,
       "ayah": 24,
       "hafs_ayahs": [
@@ -185,7 +194,7 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 18,
       "ayah": 35,
       "hafs_ayahs": [
@@ -194,7 +203,7 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 18,
       "ayah": 84,
       "hafs_ayahs": [
@@ -203,7 +212,7 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 18,
       "ayah": 87,
       "hafs_ayahs": [
@@ -212,7 +221,7 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 18,
       "ayah": 89,
       "hafs_ayahs": [
@@ -221,7 +230,7 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 18,
       "ayah": 99,
       "hafs_ayahs": [
@@ -230,16 +239,17 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 19,
       "ayah": 1,
       "hafs_ayahs": [
         1,
-        2
+        2,
+        3
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 20,
       "ayah": 1,
       "hafs_ayahs": [
@@ -248,7 +258,79 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
+      "surah": 20,
+      "ayah": 25,
+      "hafs_ayahs": [
+        25,
+        26
+      ]
+    },
+    {
+      "edition": "warsh-6213",
+      "surah": 20,
+      "ayah": 26,
+      "hafs_ayahs": [
+        26,
+        27
+      ]
+    },
+    {
+      "edition": "warsh-6213",
+      "surah": 20,
+      "ayah": 27,
+      "hafs_ayahs": [
+        27,
+        28
+      ]
+    },
+    {
+      "edition": "warsh-6213",
+      "surah": 20,
+      "ayah": 28,
+      "hafs_ayahs": [
+        28,
+        29
+      ]
+    },
+    {
+      "edition": "warsh-6213",
+      "surah": 20,
+      "ayah": 29,
+      "hafs_ayahs": [
+        29,
+        30
+      ]
+    },
+    {
+      "edition": "warsh-6213",
+      "surah": 20,
+      "ayah": 30,
+      "hafs_ayahs": [
+        30,
+        31
+      ]
+    },
+    {
+      "edition": "warsh-6213",
+      "surah": 20,
+      "ayah": 31,
+      "hafs_ayahs": [
+        31,
+        32
+      ]
+    },
+    {
+      "edition": "warsh-6213",
+      "surah": 20,
+      "ayah": 32,
+      "hafs_ayahs": [
+        32,
+        33
+      ]
+    },
+    {
+      "edition": "warsh-6213",
       "surah": 20,
       "ayah": 41,
       "hafs_ayahs": [
@@ -257,7 +339,7 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 20,
       "ayah": 77,
       "hafs_ayahs": [
@@ -266,16 +348,26 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 20,
       "ayah": 86,
       "hafs_ayahs": [
+        86,
         87,
         88
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
+      "surah": 20,
+      "ayah": 90,
+      "hafs_ayahs": [
+        90,
+        91
+      ]
+    },
+    {
+      "edition": "warsh-6213",
       "surah": 20,
       "ayah": 91,
       "hafs_ayahs": [
@@ -284,7 +376,34 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
+      "surah": 20,
+      "ayah": 92,
+      "hafs_ayahs": [
+        93,
+        94
+      ]
+    },
+    {
+      "edition": "warsh-6213",
+      "surah": 20,
+      "ayah": 93,
+      "hafs_ayahs": [
+        94,
+        95
+      ]
+    },
+    {
+      "edition": "warsh-6213",
+      "surah": 20,
+      "ayah": 95,
+      "hafs_ayahs": [
+        96,
+        97
+      ]
+    },
+    {
+      "edition": "warsh-6213",
       "surah": 20,
       "ayah": 104,
       "hafs_ayahs": [
@@ -293,7 +412,7 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 21,
       "ayah": 66,
       "hafs_ayahs": [
@@ -302,7 +421,7 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 22,
       "ayah": 19,
       "hafs_ayahs": [
@@ -312,7 +431,7 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 24,
       "ayah": 36,
       "hafs_ayahs": [
@@ -321,7 +440,7 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 24,
       "ayah": 42,
       "hafs_ayahs": [
@@ -330,7 +449,7 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 26,
       "ayah": 1,
       "hafs_ayahs": [
@@ -339,7 +458,7 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 26,
       "ayah": 210,
       "hafs_ayahs": [
@@ -348,7 +467,7 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 28,
       "ayah": 1,
       "hafs_ayahs": [
@@ -357,7 +476,7 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 29,
       "ayah": 1,
       "hafs_ayahs": [
@@ -366,7 +485,7 @@
       ]
     },
     {
-      "edition": "warsh-6214",
+      "edition": "warsh-6213",
       "surah": 30,
       "ayah": 1,
       "hafs_ayahs": [
@@ -374,129 +493,13 @@
         2,
         3
       ]
-    },
-    {
-      "edition": "warsh-6214",
-      "surah": 31,
-      "ayah": 1,
-      "hafs_ayahs": [
-        1,
-        2
-      ]
-    },
-    {
-      "edition": "warsh-6214",
-      "surah": 32,
-      "ayah": 1,
-      "hafs_ayahs": [
-        1,
-        2
-      ]
-    },
-    {
-      "edition": "warsh-6214",
-      "surah": 36,
-      "ayah": 1,
-      "hafs_ayahs": [
-        1,
-        2
-      ]
-    },
-    {
-      "edition": "warsh-6214",
-      "surah": 38,
-      "ayah": 1,
-      "hafs_ayahs": [
-        1,
-        2
-      ]
-    },
-    {
-      "edition": "warsh-6214",
-      "surah": 38,
-      "ayah": 83,
-      "hafs_ayahs": [
-        84,
-        85
-      ]
-    },
-    {
-      "edition": "warsh-6214",
-      "surah": 39,
-      "ayah": 12,
-      "hafs_ayahs": [
-        11,
-        12
-      ]
-    },
-    {
-      "edition": "warsh-6214",
-      "surah": 39,
-      "ayah": 14,
-      "hafs_ayahs": [
-        14,
-        15
-      ]
-    },
-    {
-      "edition": "warsh-6214",
-      "surah": 39,
-      "ayah": 35,
-      "hafs_ayahs": [
-        36,
-        37
-      ]
-    },
-    {
-      "edition": "warsh-6214",
-      "surah": 39,
-      "ayah": 37,
-      "hafs_ayahs": [
-        39,
-        40
-      ]
-    },
-    {
-      "edition": "warsh-6214",
-      "surah": 40,
-      "ayah": 1,
-      "hafs_ayahs": [
-        1,
-        2
-      ]
-    },
-    {
-      "edition": "warsh-6214",
-      "surah": 40,
-      "ayah": 53,
-      "hafs_ayahs": [
-        53,
-        54
-      ]
-    },
-    {
-      "edition": "warsh-6214",
-      "surah": 40,
-      "ayah": 73,
-      "hafs_ayahs": [
-        73,
-        74
-      ]
-    },
-    {
-      "edition": "warsh-6214",
-      "surah": 41,
-      "ayah": 1,
-      "hafs_ayahs": [
-        1,
-        2
-      ]
     }
   ],
   "algorithm": {
-    "method": "shared-letter-alignment",
-    "normalization": "arabic-letters-no-alef-hamza-v2",
-    "min_shared_letters": 3,
+    "method": "character-span-alignment",
+    "normalization": "arabic-nfkc-marks-v1",
+    "min_target_coverage": 0.5,
+    "min_span_coverage": 0.0,
     "numeric_offset": false
   }
 }
