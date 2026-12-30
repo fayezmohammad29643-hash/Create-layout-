@@ -24,32 +24,27 @@
     },
     "sqlite": {
       "filename": "quran.sqlite",
-      "sha256": "f04c53cacb75ae6689f02cc48da5a1a6c667a3d22e5222a4d5b9f2a72bce4b7e"
+      "sha256": "665b6c5274b3b92a3db42750b031f73412c764725487a7afc77a5aecd37994d4"
     },
     "mode": "exact_versioned_pair"
   },
   "ayah_mapping": {
-    "source": "qiraat-ayah-map",
     "rawi": "warsh",
     "counting_system_for_current_layout": "madani-last",
     "counting_system_associated_with_qari": "madani-last",
     "reference_system": "kufi",
     "mapping_exact_for_current_layout": true,
-    "mapping_status": "edition_exact_override",
-    "note": "The project Warsh source is a coherent 6213-ayah edition. Its only per-surah count difference from the current 6214 Warsh reference is al-Nahl. In the project SQLite, ayah 16:123 contains the end marker ١٢٣ and then the text of Kufi 16:124, so this edition-specific mapping merges Kufi 123+124 into project Warsh 123 and maps project 124..127 to Kufi 125..128.",
-    "project_ayah_count": 6213,
+    "mapping_status": "see output/ayah_mapping/ayah_mapping.sqlite",
+    "note": "Al-Nahl has 128 ayahs: SQLite ayah 16:123 was split at its embedded end marker into 16:123 and 16:124.",
+    "project_ayah_count": 6214,
     "upstream_reference_ayah_count": 6214,
     "edition_validation": {
       "al_fatihah_ayah_count": 7,
       "basmalah_is_not_a_numbered_ayah": true,
-      "nahl_ayah_count": 127,
-      "upstream_nahl_ayah_count": 128,
-      "nahl_project_ayah_123_covers_hafs": [
-        123,
-        124
-      ]
+      "nahl_ayah_count": 128,
+      "upstream_nahl_ayah_count": 128
     },
-    "mapping_file": "mappings/by-edition/warsh-6213-to-hafs.json",
-    "reverse_mapping_file": "mappings/by-edition/hafs-to-warsh-6213.json"
+    "mapping_file": "output/ayah_mapping/ayah_mapping.sqlite",
+    "edition_key": "warsh-6214"
   }
 }

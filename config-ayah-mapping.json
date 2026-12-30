@@ -4,8 +4,8 @@
   "method": {
     "type": "text-alignment",
     "description": "Match the actual ayah texts from the four project SQLite editions to Hafs/Kufi. Do not use numeric offsets or external generated ayah-mapping files.",
-    "normalization": "arabic-nfkc-marks-v1",
-    "target_coverage_threshold": 0.50,
+    "normalization": "arabic-letters-no-alef-hamza-v2",
+    "min_shared_letters": 3,
     "multiple_reference_encoding": "multiple rows in ayah_hafs_map",
     "hafs_role": "identity reference"
   },
@@ -16,7 +16,7 @@
     },
     "warsh": {
       "sqlite": "input/warsh/quran.sqlite",
-      "ayah_count": 6213
+      "ayah_count": 6214
     },
     "qalun": {
       "sqlite": "input/qalun/quran.sqlite",
